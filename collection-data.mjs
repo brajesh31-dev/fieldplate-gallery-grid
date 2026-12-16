@@ -1,0 +1,22 @@
+export const components = [
+  ['gallery-grid','Gallery Grid','01 / Gallery', 'A staggered masonry grid, category filters, and a lightbox that stays inside the active selection.'],
+  ['gallery-stack','Gallery Stack','02 / Sequencing','Browse a tactile stack of editorial prints.'],
+  ['swipe-gallery','Swipe Gallery','02 / Sequencing','Drag, swipe, or step through the photo sequence.'],
+  ['asymmetrical-grid','Asymmetrical Grid','02 / Sequencing','Explore editorial crops arranged on an offset grid.'],
+  ['motion-index-gallery','Motion Index Gallery','02 / Sequencing','Reorganize a photo archive by metadata without losing its position.'],
+  ['contact-sheet-pro','Contact Sheet Pro','03 / Collection','Read the gallery as a contact sheet and inspect individual frames.'],
+  ['hover-gallery','Hover Gallery','03 / Collection','Scan a photo index to change the featured image.'],
+  ['portrait-team-cards','Portrait Team Cards','03 / Collection','Open an editorial portrait to read the profile behind it.'],
+  ['endless-contact-grid','Endless Contact Grid','03 / Collection','Move through a contact grid that wraps at its edges.'],
+  ['motion-gallery','Motion Gallery','03 / Collection','Step through the collection with transitions that preserve direction.'],
+  ['horizontal-parallax','Horizontal Parallax','03 / Collection','Scrub an image strip and watch the photographic layers move at different speeds.'],
+  ['globe-carousel','Globe Carousel','03 / Collection','Rotate a spatial arrangement and select a frame.'],
+  ['color-focus-gallery','Color Focus Gallery','03 / Collection','Choose a color swatch to refocus the photo set.'],
+  ['photo-dispatch','Photo Dispatch','03 / Collection','Browse an editorial dispatch with a photo sequence and captions.'],
+  ['index-viewer','Index Viewer','03 / Collection','Find a frame by index and inspect it in a dedicated viewer.'],
+  ['page-turn-album','Page-Turn Album','03 / Collection','Turn a photo album page to reveal the next spread.'],
+  ['spatial-gallery','Spatial Gallery','03 / Collection','Move among individual frames arranged at different depths.'],
+  ['glass-folder','Glass Folder','03 / Collection','Open a translucent folder to reveal its photo set.'],
+  ['motion-contact-cards','Motion Contact Cards','03 / Collection','Explore contact cards that animate as you approach or focus them.'],
+  ['image-tunnel','Image Tunnel','03 / Collection','Scrub forward and back through a corridor of images.']
+].map(([slug,name,kind,description])=>({slug,name,kind,description}));
