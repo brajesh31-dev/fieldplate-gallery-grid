@@ -1,14 +1,39 @@
-# Fieldplate Gallery Grid
+# Fieldplate
 
-A compact, interactive photography showcase. The standalone HTML works offline without a server. The editable project has a separate responsive layout engine and original images.
+Fieldplate is a light, single-column gallery of 20 live photography components. Every card contains an interactive preview, its own full-size view, a local npm install command, a copyable HTML integration, an AI prompt, and direct access to its usage notes.
 
-## Two levels
+## Open it
 
-- **Showcase:** The sample is clipped to a bounded card on load. The idle demo reveals the grid, highlights a photograph, filters to Nature, opens the inline viewer, advances twice, closes it and resets to All. Hover or keyboard focus stops the clock; a real filter selection or photo selection turns it off so the gallery doesn't overwrite your interaction. Pause/Resume is available, but playback starts on its own.
-- **Show Preview:** This opens the actual gallery at viewport size, with the same selected filter and original images. Select a photo for a full-screen lightbox. Arrow keys or touch navigate within the active filter; Escape closes the lightbox first and preserves focus. Back returns to the compact card.
+| Entry | What opens |
+| --- | --- |
+| `index.html` | The full 20-component collection |
+| `preview-showcase.html` | The compact Gallery Grid with the complete idle demonstration |
+| `preview-full.html` | Gallery Grid directly at viewport size, without the compact card |
 
-## Motion and verification
+The portable HTML files in the delivery ZIP run directly in your browser. For editable source, run `npm run serve` from this folder and open `http://localhost:8000/`. Run `npm run build` when you change the authored flagship source. It regenerates its distribution module and all three portable HTML files in the parent directory.
 
-The original entrance lasts 460 ms per tile with a 43 ms stagger. Filter reflow lasts 350 ms; the lightbox entrance lasts 320 ms. The repeating interaction holds each action for approximately 0.65–1.75 seconds. These are preview implementation timings, not extracted reference values. Reduced motion disables autoplay and shortens transitions.
+## Install a single component
 
-Run `node --test test/core.test.mjs` for filtering and layout geometry. Run `python build-preview.py` to assemble the standalone HTML, then `node test/browser.cjs` in an environment with Playwright and Chromium for the end-to-end flow. This preview has not been published or released.
+```sh
+npm install ./packages/fieldplate-gallery-grid-0.1.0.tgz
+```
+
+Use the corresponding command on any card to install just that component. All dependencies are internal to the standalone module or its own original sample assets. To regenerate the tarballs using your local source, run `npm run pack:local`; checksums are written in `packages/SHA256SUMS`. These files are local preview packages, not npmjs.com or GitHub Packages publications.
+
+## Interaction and motion
+
+The flagship demonstrates its actual behaviors: staggered reveal as tiles enter the viewport, image zoom and caption on hover or focus, filter reflow, a blurred pullback behind the viewer, and next/previous through the active selection with a live counter. The compact autoplay sequence demonstrates the same filter and viewer rather than opening the full collection. The viewport-size preview is manual. User input can stop autoplay, and reduced motion disables the automatic demo.
+
+Each companion independently owns its interaction. The collection does not use a video in place of the components. Gallery photos were created for this preview and may be replaced through the documented `.photos` property. The same photo set intentionally ties the 20 patterns together.
+
+## Project map
+
+- [Gallery Grid integration](gallery-grid/README.md): Web Component attributes, data shape, motion, and local installs.
+- [Architecture](docs/ARCHITECTURE.md): independent module contract and packaging.
+- [Component manifest](collection-data.mjs): flagship, four direct companions and 15 additional companions.
+- [Machine-readable context](llms.txt): links for code assistants.
+- [MIT license](LICENSE): original project code.
+
+## Tests
+
+`npm test` runs filtering and layout checks. With Playwright and Chromium available, `npm run test:browser` checks the two standalone views and the 20 full previews using the actual offline HTML outputs. Registry publishing is outside this preview delivery.
