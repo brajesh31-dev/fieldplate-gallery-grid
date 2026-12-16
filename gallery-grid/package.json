@@ -1,0 +1,14 @@
+{
+  "name": "@brajesh31-dev/fieldplate-gallery-grid",
+  "version": "0.1.0",
+  "description": "A filterable photography grid with a responsive masonry layout and accessible lightbox",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./index.d.ts", "import": "./index.js" },
+    "./engine": "./engine.mjs",
+    "./assets/*": "./assets/*"
+  },
+  "files": ["index.js", "index.d.ts", "engine.mjs", "assets", "README.md", "LICENSE"],
+  "license": "MIT",
+  "sideEffects": ["./index.js"]
+}
