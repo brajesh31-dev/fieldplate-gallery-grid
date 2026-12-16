@@ -1,6 +1,6 @@
 {
   "name": "@brajesh31-dev/fieldplate-hover-gallery",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "An editorial title rail with an image pane driven equally by pointer, focus, and touch.",
   "license": "MIT",
