@@ -59,7 +59,7 @@ function highlight(id){
  if(id)cells.find(c=>c.dataset.id===id)?.querySelector('.tile')?.classList.add('is-playing')
 }
 function resetDemo(){
- clearTimeout(timer);highlight(null);
+ clearTimeout(timer);highlight(null);delete stage.dataset.demoAction;
  if(autoViewer){autoViewer=false;dialog.close()}
  phase=0
 }
@@ -70,6 +70,7 @@ function reschedule(){
 function advanceLoop(){
  if(!ready())return;
  let hold=timing.loopHold;
+ stage.dataset.demoAction=['reveal','inspect','filter','inspect-filter','open','next','next','close','reset'][phase]??'reset';
  const group=unique.slice(1).find(category=>subset(photos,category).length>=3)||'All';
  const lead=subset(photos,group)[0].id;
  switch(phase++){
@@ -94,7 +95,7 @@ function selectCategory(n,auto=false){
 unique.forEach(n=>{const b=node('button','',n);b.type='button';b.setAttribute('aria-pressed',String(filter===n));b.onclick=()=>selectCategory(n);nav.append(b)});
 function renderViewer(first=false){
  const x=shown[selected];if(!x)return;
- large.src=photosrc(x.id);large.alt=x.alt;$('#viewerTitle').textContent=x.title;$('.place').textContent=x.place;$('.counter').textContent=(selected+1)+' / '+shown.length;
+ large.style.setProperty('--photo-ratio',x.ratio??1);large.src=photosrc(x.id);large.alt=x.alt;$('#viewerTitle').textContent=x.title;$('.place').textContent=x.place;$('.counter').textContent=(selected+1)+' / '+shown.length;
  $('.prev').disabled=selected===0;$('.next').disabled=selected===shown.length-1;
  if(!motion.matches&&!first)large.animate([{opacity:.24,transform:'translateX(6px)'},{opacity:1,transform:'none'}],{duration:timing.viewer,easing:'ease-out'});
 }
@@ -112,6 +113,7 @@ function syncLoop(){
  const b=$('#loop');b.disabled=motion.matches;b.textContent=motion.matches?'Motion off':loopOn?'Pause':'Resume';b.setAttribute('aria-label',motion.matches?'Reduced motion on':loopOn?'Pause showcase':'Resume showcase');
 }
 function takeOver(){loopOn=false;resetDemo();syncLoop()}
+host.addEventListener('fieldplate:pause',takeOver,{signal});
 $('#loop').onclick=()=>{if(loopOn){takeOver()}else{loopOn=true;resetDemo();syncLoop();reschedule()}};
 $('#expand').onclick=()=>{
  const href=host.getAttribute('full-preview-url');if(href){const dest=new URL(href,document.baseURI);if(['https:','http:','file:'].includes(dest.protocol)){location.assign(dest.href);return}}
