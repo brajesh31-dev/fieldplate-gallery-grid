@@ -7,3 +7,5 @@ Import `mount` from `index.js` and call `mount(host, photos, { mode: "showcase",
 ## Declarative HTML
 
 Load `./motion-index-gallery/index.js` as a module, insert `<fp-motion-index-gallery>`, and assign a photo array to its `.photos` property. Optional `autoplay` runs the embedded demonstration; `view="full"` selects the larger layout.
+
+Showcase: browse the hero and thumbnails, change the category, reorder by title, then reset. Date sorting remains available only when the collection supplies dates. The automatic sequence is off in full mode, reduced motion, hidden tabs, and offscreen. Manual input takes over without simulated clicks or focus.
