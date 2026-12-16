@@ -1,6 +1,6 @@
 {
   "name": "@brajesh31-dev/fieldplate-contact-sheet-pro",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "An image-first proof board with page navigation and persistent shortlist marks.",
   "license": "MIT",
