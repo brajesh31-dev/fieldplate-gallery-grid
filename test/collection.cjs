@@ -12,7 +12,9 @@ try{
  for(let i=0;i<20;i++){
    const card=cards.nth(i);await card.scrollIntoViewIfNeeded();
    await card.locator('.demo[data-ready=true]').waitFor({timeout:6000});
-   assert.ok(await card.locator('.install').textContent().then(x=>x.includes('.tgz')));
+   assert.ok(await card.locator('.install').textContent().then(x=>/^npm install @brajesh31-dev\/fieldplate-[a-z-]+@0\.2\.1$/.test(x)));
+   assert.equal(await card.getByRole('button',{name:'Copy shadcn'}).count(),1);
+   assert.equal(await card.getByRole('button',{name:'Copy archive'}).count(),1);
    await card.getByRole('button',{name:'Show Preview'}).click();
    await full.waitFor({state:'visible'});
    await p.waitForFunction(()=>{const n=document.querySelector('.fullContent');return !!(n?.firstElementChild||n?.shadowRoot?.firstElementChild)});
