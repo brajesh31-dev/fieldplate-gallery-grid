@@ -35,8 +35,11 @@ for slug in slugs[1:]:
     if path.exists():
         modules[slug]='data:text/javascript;base64,'+base64.b64encode(path.read_bytes()).decode()
 if len(modules)==19:
-    bundle={'photos':photos,'modules':modules}
+    study_names=re.findall(r"^\s*\['([a-z-]+)'", (root/'collection-photos.mjs').read_text(), re.M)
+    assert len(study_names)==10 and len(set(study_names))==10
+    studies={name:'data:image/webp;base64,'+base64.b64encode((root/'studies'/f'{name}.webp').read_bytes()).decode() for name in study_names}
+    bundle={'studies':studies,'modules':modules}
     page=(root/'index.html').read_text().replace('<link rel="stylesheet" href="./collection.css">','<style>'+(root/'collection.css').read_text()+'</style>')
-    collection=offline+'\n'+(root/'collection-data.mjs').read_text()+'\n'+dense((root/'collection.mjs').read_text()).replace('const encoded = globalThis.FIELDPLATE_BUNDLE;', 'const encoded = '+json.dumps(bundle,separators=(',',':'))+';')
+    collection=offline+'\n'+(root/'collection-data.mjs').read_text()+'\n'+(root/'collection-photos.mjs').read_text()+'\n'+dense((root/'collection.mjs').read_text()).replace('const encoded = globalThis.FIELDPLATE_BUNDLE;', 'const encoded = '+'{photos:fieldplateEmbedded,...'+json.dumps(bundle,separators=(',',':'))+'};')
     page=page.replace('<script type="module" src="./collection.mjs"></script>','<script type="module">'+collection.replace('</script','<\\/script')+'</script>')
     (root.parent/'Fieldplate-All-20-Live-Previews.html').write_text(page)
