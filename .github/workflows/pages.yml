@@ -30,6 +30,11 @@ jobs:
           ref: c4f4d0d2cb291857bb51f9db0d9b7bb8b6c076d5
           path: .previous
           persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: d31bf128bda737607229905b7dd40c4cddc7518c
+          path: .motion
+          persist-credentials: false
       - uses: actions/configure-pages@v6
       - name: Verify and assemble the public gallery and its local install archives
         run: |
@@ -38,6 +43,7 @@ jobs:
           git diff --exit-code -- gallery-grid/index.js
           npm run pack:local
           npm --prefix .previous run pack:local
+          npm --prefix .motion run pack:local
           python3 - <<'PY'
           from pathlib import Path
           import os, re, shutil
@@ -64,15 +70,17 @@ jobs:
               name = line.split()[1]
               shutil.copy2(root/"packages"/name, packages/name)
           shutil.copy2(root/"packages"/"SHA256SUMS", packages/"SHA256SUMS")
-          old = root / ".previous" / "packages"
-          shutil.copy2(old/"SHA256SUMS", packages/"SHA256SUMS-0.1.0")
-          for line in (old/"SHA256SUMS").read_text().splitlines():
-              name = line.split()[1]
-              shutil.copy2(old/name, packages/name)
+          for checkout, version in ((".previous", "0.1.0"), (".motion", "0.2.0")):
+              old = root / checkout / "packages"
+              shutil.copy2(old/"SHA256SUMS", packages/f"SHA256SUMS-{version}")
+              for line in (old/"SHA256SUMS").read_text().splitlines():
+                  name = line.split()[1]
+                  shutil.copy2(old/name, packages/name)
           shutil.copytree(root/"studies", out/"studies")
           shutil.copytree(root/"docs", out/"docs")
           (out/"revision.txt").write_text(os.environ["GITHUB_SHA"]+"\n")
           PY
+          python3 scripts/build-registry.py "$RUNNER_TEMP/fieldplate-site"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/fieldplate-site
