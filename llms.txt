@@ -6,3 +6,4 @@
 - [Gallery Grid guide](gallery-grid/README.md): HTML setup, custom photographs, layouts, accessibility and release status.
 - [Architecture](docs/ARCHITECTURE.md): package structure, render lifecycle, and verification.
 - [Component manifest](collection-data.mjs): names, slugs, grouping, and purpose.
+- [Showcase motion](docs/SHOWCASE.md): how the compact and full previews differ.
