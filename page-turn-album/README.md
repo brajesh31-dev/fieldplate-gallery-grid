@@ -7,3 +7,7 @@ Import `mount` and pass a host plus an array of photos with `src`, `title`, `alt
 ## Declarative HTML
 
 Load `./page-turn-album/index.js` as a module, insert `<fp-page-turn-album>`, and assign a photo array to its `.photos` property. Optional `autoplay` runs the embedded demonstration; `view="full"` selects the larger layout.
+
+## Showcase sequence
+
+Turn forward twice → thumb the spread → turn back. The cycle repeats only in showcase mode, stops once the user engages, and pauses off-screen or when the document is hidden. Full mode is manual.
