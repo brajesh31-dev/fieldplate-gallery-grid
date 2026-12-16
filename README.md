@@ -14,8 +14,10 @@ The portable HTML files in the delivery ZIP run directly in your browser. For ed
 
 ## Install a single component
 
+See [Install one Fieldplate component](docs/INSTALL.md) for the authenticated GitHub Packages registry and the public source/download options.
+
 ```sh
-npm install ./packages/fieldplate-gallery-grid-0.2.0.tgz
+npm install ./packages/fieldplate-gallery-grid-0.2.1.tgz
 ```
 
 Use the corresponding command on any card to install just that component. All dependencies are internal to the standalone module or its own original sample assets. To regenerate the tarballs using your local source, run `npm run pack:local`; checksums are written in `packages/SHA256SUMS`. These files are local preview packages, not npmjs.com or GitHub Packages publications.
