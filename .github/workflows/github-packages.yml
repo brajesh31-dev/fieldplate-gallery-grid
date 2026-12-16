@@ -1,0 +1,83 @@
+name: Fieldplate GitHub Packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/github-packages.yml'
+      - 'scripts/publish-github-packages.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fieldplate-release-0.2.1
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'brajesh31-dev/fieldplate-gallery-grid' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@brajesh31-dev'
+      - name: Build and check independent install archives
+        run: |
+          npm test
+          npm run build
+          git diff --exit-code -- gallery-grid/index.js
+          npm run pack:local
+          (cd packages && sha256sum -c SHA256SUMS)
+      - name: Publish on GitHub Packages and verify independent named installs
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/publish-github-packages.py
+  release:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Prepare immutable downloads
+        run: |
+          npm run build
+          npm run pack:local
+          (cd packages && sha256sum -c SHA256SUMS)
+      - name: Create the versioned GitHub Release once
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version="$(node -p 'require("./package.json").version')"
+          [[ "$version" == 0.2.1 ]]
+          tag="v$version"
+          if gh release view "$tag" --json tagName,url >/dev/null 2>&1; then
+            gh release view "$tag" --json tagName,url
+            exit 0
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq '.object.sha' >/dev/null 2>&1; then
+            echo 'An existing tag was left intact; refusing to overwrite it.'
+            exit 1
+          fi
+          archives=(packages/*-"$version".tgz)
+          [[ "${#archives[@]}" == 20 ]]
+          gh release create "$tag" "${archives[@]}" packages/SHA256SUMS \
+            ../01-Fieldplate-Showcase.html ../02-Fieldplate-Full-Preview.html ../Fieldplate-All-20-Live-Previews.html \
+            --target "$GITHUB_SHA" --title "Fieldplate Gallery Grid $tag" --notes-file CHANGELOG.md
