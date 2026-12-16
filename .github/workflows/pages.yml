@@ -25,6 +25,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+      - uses: actions/checkout@v7
+        with:
+          ref: c4f4d0d2cb291857bb51f9db0d9b7bb8b6c076d5
+          path: .previous
+          persist-credentials: false
       - uses: actions/configure-pages@v6
       - name: Verify and assemble the public gallery and its local install archives
         run: |
@@ -32,13 +37,14 @@ jobs:
           npm run build
           git diff --exit-code -- gallery-grid/index.js
           npm run pack:local
+          npm --prefix .previous run pack:local
           python3 - <<'PY'
           from pathlib import Path
           import os, re, shutil
           root = Path.cwd()
           out = Path(os.environ["RUNNER_TEMP"]) / "fieldplate-site"
           out.mkdir()
-          for name in ("index.html", "collection.css", "collection.mjs", "collection-data.mjs",
+          for name in ("index.html", "collection.css", "collection.mjs", "collection-data.mjs", "collection-photos.mjs",
                        "preview-showcase.html", "preview-full.html", "llms.txt", "LICENSE", ".nojekyll"):
               shutil.copy2(root / name, out / name)
           for name in ("01-Fieldplate-Showcase.html", "02-Fieldplate-Full-Preview.html", "Fieldplate-All-20-Live-Previews.html"):
@@ -52,7 +58,19 @@ jobs:
                   shutil.copy2(root/name/file, dest/file)
           shutil.copy2(root/"gallery-grid"/"sample.mjs", out/"gallery-grid"/"sample.mjs")
           shutil.copytree(root/"gallery-grid"/"assets", out/"gallery-grid"/"assets")
-          shutil.copytree(root/"packages", out/"packages")
+          packages = out / "packages"
+          packages.mkdir()
+          for line in (root/"packages"/"SHA256SUMS").read_text().splitlines():
+              name = line.split()[1]
+              shutil.copy2(root/"packages"/name, packages/name)
+          shutil.copy2(root/"packages"/"SHA256SUMS", packages/"SHA256SUMS")
+          old = root / ".previous" / "packages"
+          shutil.copy2(old/"SHA256SUMS", packages/"SHA256SUMS-0.1.0")
+          for line in (old/"SHA256SUMS").read_text().splitlines():
+              name = line.split()[1]
+              shutil.copy2(old/name, packages/name)
+          shutil.copytree(root/"studies", out/"studies")
+          shutil.copytree(root/"docs", out/"docs")
           (out/"revision.txt").write_text(os.environ["GITHUB_SHA"]+"\n")
           PY
       - uses: actions/upload-pages-artifact@v5
