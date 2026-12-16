@@ -1,6 +1,6 @@
 {
   "name": "@brajesh31-dev/fieldplate-hover-gallery",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "An editorial title rail with an image pane driven equally by pointer, focus, and touch.",
   "license": "MIT",
@@ -9,5 +9,13 @@
     "index.js",
     "README.md",
     "LICENSE"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/fieldplate-gallery-grid.git",
+    "directory": "hover-gallery"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
 }
