@@ -1,0 +1,8 @@
+# Fieldplate
+
+> Original, dependency-free photography and media browsing components. The collection contains a reusable flagship Web Component and independent companion modules.
+
+- [Collection](index.html): live component cards and a separate viewport-sized demo for each component.
+- [Gallery Grid guide](gallery-grid/README.md): HTML setup, custom photographs, layouts, accessibility and release status.
+- [Architecture](docs/ARCHITECTURE.md): package structure, render lifecycle, and verification.
+- [Component manifest](collection-data.mjs): names, slugs, grouping, and purpose.
