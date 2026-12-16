@@ -1,14 +1,34 @@
 {
   "name": "@brajesh31-dev/fieldplate-gallery-grid",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A filterable photography grid with a responsive masonry layout and accessible lightbox",
   "type": "module",
   "exports": {
-    ".": { "types": "./index.d.ts", "import": "./index.js" },
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
     "./engine": "./engine.mjs",
     "./assets/*": "./assets/*"
   },
-  "files": ["index.js", "index.d.ts", "engine.mjs", "assets", "README.md", "LICENSE"],
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "engine.mjs",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
   "license": "MIT",
-  "sideEffects": ["./index.js"]
+  "sideEffects": [
+    "./index.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/fieldplate-gallery-grid.git",
+    "directory": "gallery-grid"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
 }
