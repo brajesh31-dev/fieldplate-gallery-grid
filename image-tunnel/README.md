@@ -7,3 +7,7 @@ Import `mount` and pass a host plus an array of photos with `src`, `title`, `alt
 ## Declarative HTML
 
 Load `./image-tunnel/index.js` as a module, insert `<fp-image-tunnel>`, and assign a photo array to its `.photos` property. Optional `autoplay` runs the embedded demonstration; `view="full"` selects the larger layout.
+
+## Showcase sequence
+
+Travel forward → inspect ceiling/floor plates → pull back. The cycle repeats only in showcase mode, stops once the user engages, and pauses off-screen or when the document is hidden. Full mode is manual.
