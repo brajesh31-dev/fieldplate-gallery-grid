@@ -1,0 +1,40 @@
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const file=pathToFileURL(path.resolve(__dirname,'../../Fieldplate-Gallery-Grid.html')).href;
+(async()=>{const browser=await chromium.launch({executablePath:process.env.FIELDPLATE_CHROMIUM,args:['--no-sandbox']});
+try{
+ const p=await browser.newPage({viewport:{width:1420,height:960}});let errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(file);
+ assert.equal(await p.locator('.tile').count(),12);
+ assert.ok(await p.locator('.tile img').evaluateAll(a=>a.every(x=>x.complete&&x.naturalWidth>0)));
+ await p.locator('.tile.is-playing').waitFor({timeout:6000});
+ let current=await p.locator('.tile.is-playing').getAttribute('aria-label');
+ await p.waitForFunction(x=>document.querySelector('.tile.is-playing')?.getAttribute('aria-label')!==x,current);
+ assert.ok(await p.locator('.tile.is-playing').count());
+ if(process.env.SHOTS)await p.screenshot({path:path.join(process.env.SHOTS,'Fieldplate-Masonry.png')});
+ await p.getByRole('button',{name:'Nature',exact:true}).click();assert.equal(await p.locator('.tile').count(),3);
+ assert.equal(await p.locator('.tile.is-playing').count(),0);
+ await p.getByRole('button',{name:'Open Headland watch',exact:true}).click();assert.equal(await p.locator('dialog').evaluate(x=>x.open),true);
+ assert.equal(await p.locator('.counter').textContent(),'1 / 3');
+ await p.keyboard.press('ArrowRight');assert.equal(await p.locator('#viewerTitle').textContent(),'Blue water break');
+ await p.keyboard.press('ArrowLeft');assert.equal(await p.locator('#viewerTitle').textContent(),'Headland watch');
+ if(process.env.SHOTS)await p.screenshot({path:path.join(process.env.SHOTS,'Fieldplate-Lightbox.png')});
+ await p.keyboard.press('Escape');assert.equal(await p.locator('dialog').evaluate(x=>x.open),false);
+ await p.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='Open Headland watch');
+ await p.getByRole('combobox',{name:'Gallery layout'}).selectOption('uniform');assert.ok(await p.locator('.cell').evaluateAll(es=>es.every(e=>Math.abs(e.offsetWidth-e.offsetHeight)<=1)));
+ await p.getByRole('button',{name:'Dark',exact:true}).click();assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
+ await p.getByRole('button',{name:'Pause loop'}).click();assert.equal(await p.getByRole('button',{name:'Play loop'}).getAttribute('aria-pressed'),'false');
+ const mob=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});await mob.goto(file);
+ assert.equal(await mob.locator('#loop').isDisabled(),true);assert.equal(await mob.locator('.tile.is-playing').count(),0);
+ assert.equal(await mob.evaluate(()=>document.documentElement.scrollWidth),390);
+ const X=await mob.locator('.cell').evaluateAll(es=>new Set(es.map(x=>x.style.left)).size);assert.equal(X,1);
+ await mob.getByRole('button',{name:'Portrait',exact:true}).tap();assert.equal(await mob.locator('.tile').count(),3);
+ await mob.getByRole('button',{name:'Open Before the tide',exact:true}).tap();assert.equal(await mob.locator('dialog').evaluate(x=>x.open),true);
+ await mob.getByRole('button',{name:'Next photograph',exact:true}).tap();assert.equal(await mob.locator('#viewerTitle').textContent(),'At the seawall');
+ await mob.getByRole('button',{name:'Close photograph',exact:true}).tap();
+ assert.equal(await mob.locator('dialog').evaluate(x=>x.open),false);
+ assert.deepEqual(errors,[]);console.log('PASS native filter, 3 layouts, viewport loop, pause, keyboard viewer, focus return, theme, mobile and reduced motion');
+}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
