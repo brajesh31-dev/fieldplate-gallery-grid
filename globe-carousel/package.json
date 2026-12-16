@@ -1,11 +1,19 @@
 {
   "name": "@brajesh31-dev/fieldplate-globe-carousel",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "exports": "./index.js",
   "files": [
     "index.js",
     "README.md",
     "LICENSE"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/fieldplate-gallery-grid.git",
+    "directory": "globe-carousel"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
 }
