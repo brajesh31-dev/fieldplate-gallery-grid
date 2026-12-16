@@ -7,3 +7,5 @@ Import `mount` from `index.js` and call `mount(host, photos, { mode: "showcase",
 ## Declarative HTML
 
 Load `./gallery-stack/index.js` as a module, insert `<fp-gallery-stack>`, and assign a photo array to its `.photos` property. Optional `autoplay` runs the embedded demonstration; `view="full"` selects the larger layout.
+
+Showcase: the lead portrait peels to the right and fades while the next print holds the exact center. Three passes return to the starting stack. Click, tap, drag, or use the arrow navigation to take over. The automatic sequence is off in full mode, reduced motion, hidden tabs, and offscreen. Manual input takes over without simulated clicks or focus.
