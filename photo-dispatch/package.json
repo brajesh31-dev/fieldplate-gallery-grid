@@ -1,6 +1,6 @@
 {
   "name": "@brajesh31-dev/fieldplate-photo-dispatch",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "exports": "./index.js",
   "files": [
@@ -8,5 +8,13 @@
     "README.md",
     "LICENSE"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/fieldplate-gallery-grid.git",
+    "directory": "photo-dispatch"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
 }
