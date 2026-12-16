@@ -15,7 +15,7 @@ The portable HTML files in the delivery ZIP run directly in your browser. For ed
 ## Install a single component
 
 ```sh
-npm install ./packages/fieldplate-gallery-grid-0.1.0.tgz
+npm install ./packages/fieldplate-gallery-grid-0.2.0.tgz
 ```
 
 Use the corresponding command on any card to install just that component. All dependencies are internal to the standalone module or its own original sample assets. To regenerate the tarballs using your local source, run `npm run pack:local`; checksums are written in `packages/SHA256SUMS`. These files are local preview packages, not npmjs.com or GitHub Packages publications.
@@ -24,7 +24,9 @@ Use the corresponding command on any card to install just that component. All de
 
 The flagship demonstrates its actual behaviors: staggered reveal as tiles enter the viewport, image zoom and caption on hover or focus, filter reflow, a blurred pullback behind the viewer, and next/previous through the active selection with a live counter. The compact autoplay sequence demonstrates the same filter and viewer rather than opening the full collection. The viewport-size preview is manual. User input can stop autoplay, and reduced motion disables the automatic demo.
 
-Each companion independently owns its interaction. The collection does not use a video in place of the components. Gallery photos were created for this preview and may be replaced through the documented `.photos` property. The same photo set intentionally ties the 20 patterns together.
+Each companion independently owns its interaction. The collection does not use a video in place of the components. Gallery photos were created for this preview and may be replaced through the documented `.photos` property. The shared set ties most cards together. Gallery Stack and Swipe Gallery have separate original portrait and studio studies chosen for their motion.
+
+For the refreshed collection, each card runs its own sequence of real interactions when visible. Taking over with pointer, keyboard or touch keeps the interface under your control; the full preview never starts a scripted sequence. The previous 0.1.0 archives remain available at their original Pages URLs.
 
 ## Project map
 
@@ -36,4 +38,4 @@ Each companion independently owns its interaction. The collection does not use a
 
 ## Tests
 
-`npm test` runs filtering and layout checks. With Playwright and Chromium available, `npm run test:browser` checks the two standalone views and the 20 full previews using the actual offline HTML outputs. Registry publishing is outside this preview delivery.
+`npm test` runs filtering and layout checks. With Playwright and Chromium available, `npm run test:browser` checks the two standalone views and the 20 full previews using the actual offline HTML outputs, including at least two scripted transitions in every live card. Registry publishing is outside this preview delivery.
