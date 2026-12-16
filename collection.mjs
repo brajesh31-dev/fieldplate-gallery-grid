@@ -14,10 +14,11 @@ function photosFor(slug){
 }
 const $=id=>document.getElementById(id),full=$('fullPreview'),docs=$('docsPreview');
 const element=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
-const packages = slug => {
- const relative='./packages/fieldplate-'+slug+'-0.2.1.tgz';
- return location.protocol==='https:'&&location.hostname.endsWith('.github.io')?new URL(relative,location.href).href:relative;
-};
+const release='0.2.1';
+const distribution='https://brajesh31-dev.github.io/fieldplate-gallery-grid/';
+const namedInstall=slug=>'npm install @brajesh31-dev/fieldplate-'+slug+'@'+release;
+const sourceInstall=slug=>'npx shadcn@latest add '+distribution+'r/'+slug+'-'+release+'.json';
+const archiveInstall=slug=>'npm install '+distribution+'packages/fieldplate-'+slug+'-'+release+'.tgz';
 const message=(text)=>{$('notice').textContent=text;};
 const prompts = item => 'Add the Fieldplate '+item.name+' component to my page. '+item.description+' Keep the light theme, real pointer and keyboard interaction, and honor reduced motion.';
 async function clip(text,button){
@@ -68,10 +69,12 @@ for(const [i,item] of components.entries()){
  copy.append(element('div','chapter',String(i+1).padStart(2,'0')+' / '+item.kind.split(' / ')[1]),element('h2','',item.name),element('p','',item.description));
  head.append(copy,element('code','tag','<'+tag+'>'));card.append(head);
  const stage=element('div','stageWrap'),demo=element('div','demo');demo.dataset.slug=item.slug;stage.append(demo);card.append(stage);lazy.observe(demo);
- const foot=element('footer','cardFoot'),actions=element('div','actions'),install='npm install '+packages(item.slug);
+ const foot=element('footer','cardFoot'),actions=element('div','actions'),install=namedInstall(item.slug);
  const button=(label,fn,cls='')=>{const b=element('button',cls,label);b.type='button';b.onclick=()=>fn(b);actions.append(b);return b};
  button('Show Preview',b=>expand(item,b),'primary');
- button('Copy install',b=>clip(install,b));
+ button('Copy npm',b=>clip(install,b));
+ button('Copy shadcn',b=>clip(sourceInstall(item.slug),b));
+ button('Copy archive',b=>clip(archiveInstall(item.slug),b));
  button('Copy HTML',b=>{
   const markup='<'+tag+' autoplay></'+tag+'>';
   const open='<script type="module">';
