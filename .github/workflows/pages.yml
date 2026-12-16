@@ -1,0 +1,75 @@
+name: Fieldplate Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fieldplate-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - uses: actions/configure-pages@v5
+      - name: Verify and assemble the public gallery and its local install archives
+        run: |
+          npm test
+          npm run build
+          git diff --exit-code -- gallery-grid/index.js
+          npm run pack:local
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re, shutil
+          root = Path.cwd()
+          out = Path(os.environ["RUNNER_TEMP"]) / "fieldplate-site"
+          out.mkdir()
+          for name in ("index.html", "collection.css", "collection.mjs", "collection-data.mjs",
+                       "preview-showcase.html", "preview-full.html", "llms.txt", "LICENSE", ".nojekyll"):
+              shutil.copy2(root / name, out / name)
+          for name in ("01-Fieldplate-Showcase.html", "02-Fieldplate-Full-Preview.html", "Fieldplate-All-20-Live-Previews.html"):
+              shutil.copy2(root.parent / name, out / name)
+          names = re.findall(r"^\s*\['([a-z-]+)'", (root/"collection-data.mjs").read_text(), re.M)
+          assert len(names) == 20 and len(set(names)) == 20
+          for name in names:
+              dest = out / name
+              dest.mkdir()
+              for file in ("index.js", "README.md"):
+                  shutil.copy2(root/name/file, dest/file)
+          shutil.copy2(root/"gallery-grid"/"sample.mjs", out/"gallery-grid"/"sample.mjs")
+          shutil.copytree(root/"gallery-grid"/"assets", out/"gallery-grid"/"assets")
+          shutil.copytree(root/"packages", out/"packages")
+          (out/"revision.txt").write_text(os.environ["GITHUB_SHA"]+"\n")
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/fieldplate-site
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy the verified Pages artifact
+        id: publish
+        uses: actions/deploy-pages@v4
