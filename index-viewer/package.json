@@ -1,0 +1,12 @@
+{
+  "name": "@brajesh31-dev/fieldplate-index-viewer",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT"
+}
