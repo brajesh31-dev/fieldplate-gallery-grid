@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - name: Verify and assemble the public gallery and its local install archives
         run: |
           npm test
@@ -55,7 +55,7 @@ jobs:
           shutil.copytree(root/"packages", out/"packages")
           (out/"revision.txt").write_text(os.environ["GITHUB_SHA"]+"\n")
           PY
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/fieldplate-site
   deploy:
@@ -72,4 +72,4 @@ jobs:
     steps:
       - name: Deploy the verified Pages artifact
         id: publish
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
