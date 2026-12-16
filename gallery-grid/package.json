@@ -1,6 +1,6 @@
 {
   "name": "@brajesh31-dev/fieldplate-gallery-grid",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A filterable photography grid with a responsive masonry layout and accessible lightbox",
   "type": "module",
   "exports": {
