@@ -1,0 +1,17 @@
+name: Component issue
+description: Report a reproducible problem in a live demo or installed component.
+title: "[Component]: "
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component and version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and expected result
+      description: Include the demo or install method, browser, viewport, input method, and reduced-motion settings.
+    validations:
+      required: true
