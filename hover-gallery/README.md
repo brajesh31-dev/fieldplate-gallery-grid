@@ -7,3 +7,5 @@ Import `mount` from `index.js` and call `mount(host, photos, { mode: "showcase",
 ## Declarative HTML
 
 Load `./hover-gallery/index.js` as a module, insert `<fp-hover-gallery>`, and assign a photo array to its `.photos` property. Optional `autoplay` runs the embedded demonstration; `view="full"` selects the larger layout.
+
+Showcase: raise the left, right, and near-center cards through the layered collage, then reset. Hover, focus, and touch can each take over the collage. The automatic sequence is off in full mode, reduced motion, hidden tabs, and offscreen. Manual input takes over without simulated clicks or focus.
