@@ -15,7 +15,7 @@ function photosFor(slug){
 const $=id=>document.getElementById(id),full=$('fullPreview'),docs=$('docsPreview');
 const element=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
 const packages = slug => {
- const relative='./packages/fieldplate-'+slug+'-0.2.0.tgz';
+ const relative='./packages/fieldplate-'+slug+'-0.2.1.tgz';
  return location.protocol==='https:'&&location.hostname.endsWith('.github.io')?new URL(relative,location.href).href:relative;
 };
 const message=(text)=>{$('notice').textContent=text;};
