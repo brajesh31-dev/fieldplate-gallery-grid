@@ -1,0 +1,13 @@
+{
+  "name": "@brajesh31-dev/fieldplate-gallery-stack",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Flip through a layered stack of print proofs with drag or keyboard navigation.",
+  "license": "MIT",
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ]
+}
