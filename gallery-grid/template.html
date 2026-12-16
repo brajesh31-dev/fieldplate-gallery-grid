@@ -1,0 +1,28 @@
+<main class="listing" aria-labelledby="title">
+  <header class="heading">
+    <div><p class="eyebrow">01 / PHOTO COMPONENTS</p><h1 id="title">Gallery Grid</h1><p class="deck">Filterable photography grid with a full-screen lightbox.</p></div>
+    <div class="actions"><button id="loop" class="secondary" aria-label="Pause showcase" type="button">Pause</button><button id="expand" type="button">Show Preview <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></button></div>
+  </header>
+  <div class="showcase" id="dock"></div>
+</main>
+<dialog id="full" aria-label="Gallery Grid full-screen preview">
+  <header class="fullbar"><button type="button" id="collapse" autofocus>← Back to showcase</button></header>
+  <div id="fullDock" class="fullDock"></div>
+</dialog>
+<div class="stage" id="stage">
+  <div class="scroller" aria-label="Photo gallery"><div class="page">
+    <nav class="filters" aria-label="Filter photographs"></nav>
+    <p class="sr" id="results" aria-live="off"></p>
+    <ul class="grid" aria-label="Photographs"></ul>
+  </div></div>
+<dialog id="viewer" aria-labelledby="viewerTitle">
+  <div class="light">
+    <button type="button" class="viewerButton step prev" aria-label="Previous photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <figure class="print">
+      <div class="picture"><img id="large" alt=""><button type="button" class="viewerButton close" aria-label="Close photograph" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <figcaption aria-live="polite"><span id="viewerTitle"></span><span class="place"></span><span class="counter"></span></figcaption>
+    </figure>
+    <button type="button" class="viewerButton step next" aria-label="Next photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+</div>
