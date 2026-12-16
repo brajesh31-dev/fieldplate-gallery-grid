@@ -1,13 +1,21 @@
 import {components} from './collection-data.mjs';
+import {photoStudies} from './collection-photos.mjs';
 import {samplePhotos} from './gallery-grid/sample.mjs';
 import './gallery-grid/index.js';
 
 const encoded = globalThis.FIELDPLATE_BUNDLE;
 const photos=samplePhotos.map(x=>({...x,src:encoded?.photos[x.id]??new URL('./gallery-grid/assets/'+x.id+'.webp',import.meta.url).href}));
+function photosFor(slug){
+ const entries=photoStudies[slug];if(!entries)return photos;
+ return entries.map(([id,title,alt])=>({
+   id,title,alt,category:'Editorial',place:'Fieldplate / Original studies',ratio:.75,shape:'tall',
+   src:encoded?.studies?.[id]??new URL('./studies/'+id+'.webp',import.meta.url).href
+ }));
+}
 const $=id=>document.getElementById(id),full=$('fullPreview'),docs=$('docsPreview');
 const element=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
 const packages = slug => {
- const relative='./packages/fieldplate-'+slug+'-0.1.0.tgz';
+ const relative='./packages/fieldplate-'+slug+'-0.2.0.tgz';
  return location.protocol==='https:'&&location.hostname.endsWith('.github.io')?new URL(relative,location.href).href:relative;
 };
 const message=(text)=>{$('notice').textContent=text;};
@@ -20,16 +28,17 @@ async function clip(text,button){
 }
 const modCache=new Map();
 async function mount(slug,host,{mode,autoplay}){
+ const selection=photosFor(slug);
  if(slug==='gallery-grid'){
   const view=document.createElement('fieldplate-gallery-grid');view.setAttribute('embedded','');if(mode==='full')view.setAttribute('view','full');if(autoplay)view.setAttribute('autoplay','');
-  view.photos=photos;host.replaceChildren(view);return ()=>view.remove()
+  view.photos=selection;host.replaceChildren(view);return ()=>view.remove()
  }
  let pending=modCache.get(slug);
  if(!pending){pending=import(encoded?.modules[slug]??new URL('./'+slug+'/index.js',import.meta.url).href);modCache.set(slug,pending)}
  const m=await pending;
  const tag='fp-'+slug;
- if(!customElements.get(tag))return m.mount(host,photos,{mode,autoplay});
- const preview=document.createElement(tag);preview.photos=photos;if(mode==='full')preview.setAttribute('view','full');if(autoplay)preview.setAttribute('autoplay','');
+ if(!customElements.get(tag))return m.mount(host,selection,{mode,autoplay});
+ const preview=document.createElement(tag);preview.photos=selection;if(mode==='full')preview.setAttribute('view','full');if(autoplay)preview.setAttribute('autoplay','');
  host.replaceChildren(preview);return ()=>preview.remove();
 }
 let closeFull=null,activeButton=null,rev=0;
@@ -63,8 +72,17 @@ for(const [i,item] of components.entries()){
  const button=(label,fn,cls='')=>{const b=element('button',cls,label);b.type='button';b.onclick=()=>fn(b);actions.append(b);return b};
  button('Show Preview',b=>expand(item,b),'primary');
  button('Copy install',b=>clip(install,b));
- button('Copy HTML',b=>clip(item.slug==='gallery-grid'?'<script type="module" src="./gallery-grid/index.js"></script>\n<fieldplate-gallery-grid autoplay></fieldplate-gallery-grid>':
-   '<'+tag+' autoplay></'+tag+'>\n<script type="module">\nimport "./'+item.slug+'/index.js";\nimport {samplePhotos} from "./gallery-grid/sample.mjs";\ndocument.querySelector("'+tag+'").photos=samplePhotos.map(p=>({...p,src:new URL("./gallery-grid/assets/"+p.id+".webp",location.href).href}));\n</script>' ,b));
+ button('Copy HTML',b=>{
+  const markup='<'+tag+' autoplay></'+tag+'>';
+  const open='<script type="module">';
+  const close='</scr'+'ipt>';
+  const module='./'+item.slug+'/index.js';
+  if(item.slug==='gallery-grid')return clip(open.replace('>',' src="'+module+'">')+close+'\n'+markup,b);
+  const sample=photoStudies[item.slug]
+    ?'import {photoStudies} from "./collection-photos.mjs";\nconst source=photoStudies['+JSON.stringify(item.slug)+'].map(([id,title,alt])=>({id,title,alt,category:"Editorial",ratio:.75,src:new URL("./studies/"+id+".webp",location.href).href}));'
+    :'import {samplePhotos} from "./gallery-grid/sample.mjs";\nconst source=samplePhotos.map(p=>({...p,src:new URL("./gallery-grid/assets/"+p.id+".webp",location.href).href}));';
+  return clip(markup+'\n'+open+'\nimport "'+module+'";\n'+sample+'\ndocument.querySelector("'+tag+'").photos=source;\n'+close,b);
+ });
  button('AI prompt',b=>clip(prompts(item),b));
  button('Docs',()=>{$('docsName').textContent=item.name;$('docsBody').textContent=item.description;$('docsInstall').textContent=install;$('docsFile').textContent=item.slug+'/README.md';docs.showModal()});
  foot.append(element('code','install',install),actions);card.append(foot);$('cards').append(card)
