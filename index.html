@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An interactive Atlantic photography contact sheet.">
+<title>Fieldplate Gallery Grid</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page" aria-label="Fieldplate Gallery Grid">
+<div class="toolbar">
+  <nav class="filters" aria-label="Filter photographs"></nav>
+  <div class="utilities" aria-label="Gallery settings">
+    <label class="layoutLabel"><span class="sr">Gallery layout</span><select aria-label="Gallery layout"><option value="masonry">Masonry</option><option value="uniform">Uniform</option><option value="mixed">Shapes</option></select></label>
+    <button class="quiet" type="button" id="theme" aria-pressed="false">Dark</button>
+    <button class="quiet loop" type="button" id="loop" aria-pressed="true"><span class="pip" aria-hidden="true"></span><span data-loop-label>Pause loop</span></button>
+  </div>
+</div>
+<p class="sr" id="results" aria-live="polite"></p>
+<ul class="grid" aria-label="Photographs"></ul>
+<footer class="foot"><span>FIELDPLATE / ATLANTIC CONTACT SHEET</span><span>Original editorial studies</span></footer>
+</main>
+<dialog id="viewer" aria-labelledby="viewerTitle">
+  <div class="light">
+    <button type="button" class="viewerButton step prev" aria-label="Previous photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <figure class="print">
+      <div class="picture"><img id="large" alt=""><button type="button" class="viewerButton close" aria-label="Close photograph" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <figcaption aria-live="polite"><span id="viewerTitle"></span><span class="place"></span><span class="counter"></span></figcaption>
+    </figure>
+    <button type="button" class="viewerButton step next" aria-label="Next photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+<script type="module" src="gallery.js"></script>
+</body></html>
