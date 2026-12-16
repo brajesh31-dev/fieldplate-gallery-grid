@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {subset,layoutBoxes,nextSpotlight,timing} from '../gallery-core.mjs';
+import {subset,layoutBoxes,nextSpotlight,timing} from '../gallery-grid/engine.mjs';
 const sample=[
  {id:'a',category:'Nature',ratio:.66,shape:'tall'},
  {id:'b',category:'Urban',ratio:1.5,shape:'wide'},
