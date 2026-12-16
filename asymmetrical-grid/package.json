@@ -1,0 +1,13 @@
+{
+  "name": "@brajesh31-dev/fieldplate-asymmetrical-grid",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A magazine-style mosaic where choosing a picture gives it the dominant editorial slot.",
+  "license": "MIT",
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ]
+}
