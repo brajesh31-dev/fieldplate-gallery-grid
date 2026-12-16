@@ -1,6 +1,6 @@
 # horizontal-parallax
 
-Scroll the film rail or scrub its range control; the image and background layers move independently.
+A continuous horizontal strip with oversize media and counter-moving image layers. Scroll, scrub the progress slider, or use the arrows. The automatic demonstration scrubs across multiple positions and returns to the first photograph.
 
 Import `mount` from `./index.js` and use `mount(host, photos, {mode: "showcase", autoplay: true})`. The returned function removes the instance and releases observers and timers. Photos are objects with `src`, `title`, `alt`, `id`, `category`, and `place`; only `src` is required to draw an image.
 
@@ -8,4 +8,4 @@ Use the arrow keys in the focused gallery. Optional demo motion pauses offscreen
 
 ## Declarative HTML
 
-Load `./horizontal-parallax/index.js` as a module, insert `<fp-horizontal-parallax>`, and assign a photo array to its `.photos` property. Optional `autoplay` runs the embedded demonstration; `view="full"` selects the larger layout.
+Use the arrow keys in the focused gallery. Showcase mode may play a multi-step demonstration only while visible and idle. Real interaction hands control to the visitor; full mode and reduced-motion visitors start manually.
