@@ -35,3 +35,5 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/fieldplate-browser" --no-audit --no-fund --ignore-scripts playwright@1.66.0
           "$RUNNER_TEMP/fieldplate-browser/node_modules/.bin/playwright" install --with-deps chromium
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/fieldplate-browser/node_modules/playwright" npm run test:browser
+      - name: Verify shadcn copies standalone source and documentation
+        run: bash test/shadcn.sh
