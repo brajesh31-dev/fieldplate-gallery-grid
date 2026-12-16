@@ -1,6 +1,6 @@
 {
   "name": "@brajesh31-dev/fieldplate-asymmetrical-grid",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "A magazine-style mosaic where choosing a picture gives it the dominant editorial slot.",
   "license": "MIT",
@@ -9,5 +9,13 @@
     "index.js",
     "README.md",
     "LICENSE"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/fieldplate-gallery-grid.git",
+    "directory": "asymmetrical-grid"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
 }
