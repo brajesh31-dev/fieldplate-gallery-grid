@@ -1,0 +1,13 @@
+{
+  "name": "@brajesh31-dev/fieldplate-motion-index-gallery",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Filter and re-sort an editorial photo index by collection, title, or date.",
+  "license": "MIT",
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ]
+}
