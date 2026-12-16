@@ -6,7 +6,10 @@ const encoded = globalThis.FIELDPLATE_BUNDLE;
 const photos=samplePhotos.map(x=>({...x,src:encoded?.photos[x.id]??new URL('./gallery-grid/assets/'+x.id+'.webp',import.meta.url).href}));
 const $=id=>document.getElementById(id),full=$('fullPreview'),docs=$('docsPreview');
 const element=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
-const packages = slug => './packages/fieldplate-'+slug+'-0.1.0.tgz';
+const packages = slug => {
+ const relative='./packages/fieldplate-'+slug+'-0.1.0.tgz';
+ return location.protocol==='https:'&&location.hostname.endsWith('.github.io')?new URL(relative,location.href).href:relative;
+};
 const message=(text)=>{$('notice').textContent=text;};
 const prompts = item => 'Add the Fieldplate '+item.name+' component to my page. '+item.description+' Keep the light theme, real pointer and keyboard interaction, and honor reduced motion.';
 async function clip(text,button){
